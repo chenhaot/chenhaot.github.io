@@ -65,8 +65,8 @@ Blog on [CivicChats - Building AI to support voting behavior](https://cichicago.
 * Qirun Dai, Xiao Liu, Jiawei Zhang, Dylan Zhang, Hao Peng, and _Chenhao Tan_. [Towards a Universal Causal Reasoner](https://arxiv.org/abs/2605.24873). NeurIPS 2026 (Spotlight).
 * Nathan Delisle and _Chenhao Tan_. [Massive Activations Confound Sparse Autoencoders](https://arxiv.org/abs/2611.13548v1). NeurIPS 2026.
 * Mingxuan Li, Qirun Dai, Heran Wang, and _Chenhao Tan_. [Emergent Misalignment Is Not Magical](https://arxiv.org/abs/2608.29118). EMNLP 2026.
-* [Haokun Liu][haokun_liu], Filbert Aurelian Tjiaranata, and _Chenhao Tan_. [VERITAS: Towards a General-Purpose Replication Tool for Scientific Research](https://arxiv.org/abs/2607.02931).
-* Dang Nguyen, Wanqing Hao, Yanai Elazar, and _Chenhao Tan_. [Benchmarking Agentic Review Systems](https://arxiv.org/abs/2606.19749). NeurIPS 2026 Workshop on AI-Native Academia (Best paper honorable mention).
+* [Haokun Liu][haokun_liu], Filbert Aurelian Tjiaranata, and _Chenhao Tan_. [VERITAS: Towards a General-Purpose Replication Tool for Scientific Research](https://arxiv.org/abs/2607.02931). NeurIPS 2026 Workshop on AI-Native Academia.
+* Dang Nguyen, Wanqing Hao, Yanai Elazar, and _Chenhao Tan_. [Benchmarking Agentic Review Systems](https://arxiv.org/abs/2606.19749). NeurIPS 2026 Workshop on AI-Native Academia (**Best Paper Honorable Mention**).
 * [Xiaoyan Bai][xiaoyan_bai], Alexander Baumgartner, Haojia Sun, Ari Holtzman, and _Chenhao Tan_. [The Story is Not the Science: Execution-Grounded Evaluation of Mechanistic Interpretability Research](https://elena-baixy.github.io/TheStoryisNottheScience.pdf). ICML 2026 AI4Science Workshop (Best Poster Award).
 
 <u>Recent talk</u>:

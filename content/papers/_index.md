@@ -8,7 +8,6 @@ title: Papers
 Recent Preprints
 
 * _Chenhao Tan_. [Do AI Models Know the Evidence on Social Protection? Comparing Large Language Models with Policymakers](https://chenhaot.com/papers/ai_evidence_social_protection.pdf).
-* [Haokun Liu][haokun_liu], Filbert Aurelian Tjiaranata, and _Chenhao Tan_. [VERITAS: Towards a General-Purpose Replication Tool for Scientific Research](https://arxiv.org/abs/2607.02931).
 * Zirui Cheng, Joey Chan, Simo Du, _Chenhao Tan_, Yue Guo, and Hao Peng. [Characterizing Rhetorical Misalignment in Decision-Making with Language Models](https://arxiv.org/abs/2608.14630).
 * Zephaniah Roe, Jack Sanderson, Dang Nguyen, Julian Huang, Todd Nief, Aryan Shrivastava, _Chenhao Tan_, Ari Holtzman. [Iterative Finetuning is Mostly Idempotent](https://arxiv.org/abs/2605.01130).
 * Dang Nguyen, Harvey Yiyun Fu, Peter West, Ari Holtzman, _Chenhao Tan_. [Moral Mazes in the Era of LLMs](https://arxiv.org/abs/2603.20231).
@@ -16,13 +15,14 @@ Recent Preprints
 * _Chenhao Tan_ and [Haokun Liu][haokun_liu]. [The Mirage of Autonomous AI Scientists](https://chenhaot.com/papers/mirage_ai_scientist.pdf).
 * [Haokun Liu][haokun_liu], Sicong Huang, Jingyu Hu, [Yangqiaoyu Zhou][rosa_zhou], and _Chenhao Tan_. [HypoBench: Towards Systematic and Principled Benchmarking for Hypothesis Generation](https://arxiv.org/abs/2504.11524).
 * Michael Cooper, Rohan Wadhawan, John Michael Giorgi, _Chenhao Tan_, Davis Liang. [The Curious Language Model: Strategic Test-Time Information Acquisition](https://arxiv.org/abs/2506.09173).
-* [Cristina Garbacea][cristina_garbacea] and _Chenhao Tan_. [HyPerAlign: Interpretable Personalized LLM Alignment via Hypothesis Generation](https://arxiv.org/abs/2505.00038).
 * [Mourad Heddaya][mourad_heddaya], _Chenhao Tan_, [Rob Voigt][rob_voigt], Qingcheng Zeng, and [Alexander Zentefis][alex_zentefis]. [A Century of Inflation Narratives](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5259107).
 * Zhizhang Yuan, Fanqi Shen, Meng Li, Yuguo Yu, _Chenhao Tan_, and [Yang Yang][yang_yang]. [BrainWave: A Brain Signal Foundation Model for Clinical Applications](https://arxiv.org/abs/2402.10251).
 
 2026
 
-* Dang Nguyen, Wanqing Hao, Yanai Elazar, and _Chenhao Tan_. [Benchmarking Agentic Review Systems](https://arxiv.org/abs/2606.19749). NeurIPS 2026 Workshop on AI-Native Academia (Best paper honorable mention).
+* Dang Nguyen, Wanqing Hao, Yanai Elazar, and _Chenhao Tan_. [Benchmarking Agentic Review Systems](https://arxiv.org/abs/2606.19749). NeurIPS 2026 Workshop on AI-Native Academia (**Best Paper Honorable Mention**).
+* [Haokun Liu][haokun_liu], Filbert Aurelian Tjiaranata, and _Chenhao Tan_. [VERITAS: Towards a General-Purpose Replication Tool for Scientific Research](https://arxiv.org/abs/2607.02931). NeurIPS 2026 Workshop on AI-Native Academia.
+* [Cristina Garbacea][cristina_garbacea] and _Chenhao Tan_. [HyPerAlign: Interpretable Personalized LLM Alignment via Hypothesis Generation](https://arxiv.org/abs/2505.00038). WiML Workshop at NeurIPS 2026.
 * Qirun Dai, Xiao Liu, Jiawei Zhang, Dylan Zhang, Hao Peng, and _Chenhao Tan_. [Towards a Universal Causal Reasoner](https://arxiv.org/abs/2605.24873). NeurIPS 2026 (Spotlight).
 * Nathan Delisle and _Chenhao Tan_. [Massive Activations Confound Sparse Autoencoders](https://arxiv.org/abs/2611.13548v1). NeurIPS 2026.
 * Zekai Tong, Ruiyao Xu, Aryan Shrivastava, _Chenhao Tan_, and Ari Holtzman. [The Text Uncanny Valley: Non-Monotonic Performance Degradation in LLM Information Retrieval](https://arxiv.org/abs/2605.07186). NeurIPS 2026 (Evaluation and Datasets Track).
