@@ -36,7 +36,7 @@ the past. If you are interested in seeing how my research description has evolve
 * We released the [SAI Incident Index](https://sai.science/safety-incident).
 * Members of the Chicago Human+AI lab are attending NeurIPS 2026. Check out our [schedule](https://chicagohai.github.io/conf/neurips-2026/)!
 * Recent blog post on [research sabotage](https://chicagohumanailab.substack.com/p/research-sabotage) ([subscribe](https://chicagohumanailab.substack.com/subscribe) to us on Substack).
-* Slides for my recent talk: [Science in the Age of AI](/talks/2026-uva/) (a newer version than the video below).
+* Slides for my recent talk: [Science in the Age of AI](/talks/science-in-the-age-of-ai/) (a newer version than the video below).
 * We wrote a [report](https://sai.science/benchmark-safety-benchmark) to explore safety benchmarks used in model cards.
 * We launched [Living Science](https://livingscience.ai) to keep influential papers alive!
 
@@ -71,7 +71,7 @@ Blog on [CivicChats - Building AI to support voting behavior](https://cichicago.
 
 <u>Recent talk</u>:
 
-Slides: [Science in the Age of AI](/talks/2026-uva/) (UVA, 2026).
+Slides: [Science in the Age of AI](/talks/science-in-the-age-of-ai/).
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
   <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/-uugw4ElFFQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
