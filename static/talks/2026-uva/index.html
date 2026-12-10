@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Science in the Age of AI — Chenhao Tan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+
+  <style>
+    :root {
+      --type-caption: 18px;
+      --type-detail: 24px;
+      --type-body: 36px;
+      --type-title: 54px;
+      --type-display: 72px;
+      --type-hero: 112px;
+      --type-statement: 96px;
+      --type-word: 160px;
+      --bg: #ffffff;
+      --surface: #f2efeb;
+      --border: #ddd7d1;
+      --border-mid: #c8c0b9;
+      --text: #211d1b;
+      --text-mid: #68615d;
+      --text-faint: #9d948e;
+      --green: #800000;
+      --green-mid: #5b0000;
+      --slide-pad-x: clamp(2.5rem, 5vw, 6rem);
+      --slide-pad-y: clamp(2rem, 3.5vh, 3.8rem);
+    }
+
+    html, body { height: 100%; overflow-x: hidden; }
+    .reveal-viewport { background: var(--bg); }
+    .reveal {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .reveal .slides section {
+      background: var(--bg);
+      text-align: left;
+      padding: var(--slide-pad-y) var(--slide-pad-x);
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .reveal .slides section.present,
+    .reveal .slides section.past,
+    .reveal .slides section.future { background: var(--bg); }
+    .reveal .progress { height: 2px; background: var(--border); }
+    .reveal .progress span { background: var(--green); }
+    .reveal .controls { color: var(--text-faint); }
+    .reveal .slide-number {
+      background: transparent;
+      color: var(--text-faint);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .6em;
+      bottom: 18px;
+      right: 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    h1 {
+      font-size: var(--type-hero);
+      font-weight: 700;
+      line-height: .94;
+      letter-spacing: -.05em;
+      text-align: center;
+      white-space: nowrap;
+    }
+    h2 {
+      font-size: var(--type-title);
+      font-weight: 700;
+    }
+    h3 {
+      font-size: var(--type-body);
+      font-weight: 700;
+    }
+    a { color: var(--green); }
+    .slide-header { margin-bottom: clamp(1rem, 2vh, 2rem); }
+
+    .title-meta {
+      margin-top: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--text-mid);
+      font-size: var(--type-detail);
+      font-weight: 400;
+      line-height: 1.55;
+      text-align: left;
+    }
+    .title-meta strong {
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+    }
+    .title-layout {
+      width: min(1550px, 96%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .title-bottom {
+      width: min(1220px, 88%);
+      margin-top: clamp(4.5rem, 8vh, 7.5rem);
+      padding-top: clamp(1.5rem, 2.8vh, 2.5rem);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(520px, 1fr) auto;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: center;
+    }
+    .title-layout h1 {
+      width: 100%;
+      font-size: var(--type-hero);
+    }
+    .title-accent { color: var(--green); }
+    .title-logos {
+      display: flex;
+      gap: clamp(1.2rem, 2vw, 2rem);
+      align-items: center;
+    }
+    .title-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .title-logo img {
+      display: block;
+      width: clamp(92px, 8vw, 118px);
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+
+    /* Small, persistent references sit below the main slide composition. */
+    .reveal .slides .slide-references {
+      position: absolute;
+      left: var(--slide-pad-x);
+      right: var(--slide-pad-x);
+      bottom: 22px;
+      margin: 0;
+      color: var(--text-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: 0;
+      text-align: left;
+    }
+    .slide-references a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px; }
+    .slide-references a:hover { color: var(--green); }
+
+    /* Act dividers */
+    .act-divider {
+      width: min(1400px, 92%);
+      margin: 0 auto;
+      text-align: left;
+    }
+    .act-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: var(--type-display);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+    .act-title .title-accent { color: var(--green); }
+    .act-sub {
+      margin-top: clamp(1.6rem, 3vh, 2.8rem);
+      color: var(--text-mid);
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    .alignment-punch {
+      margin-top: clamp(1.8rem, 3.2vh, 2.8rem);
+      font-family: 'DM Sans', sans-serif;
+      font-size: var(--type-display);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      color: var(--green);
+      line-height: 1.1;
+    }
+
+    /* Act content slides (heading, then media) */
+    .act-header {
+      width: min(1480px, 95%);
+      text-align: center;
+      margin: 0 auto clamp(1rem, 2vh, 1.8rem);
+    }
+    .act-header h2 { font-size: var(--type-title); }
+
+    .statement {
+      width: min(92%, 1450px);
+      margin: 0 auto;
+      font-family: 'DM Sans', sans-serif;
+      font-size: var(--type-display);
+      font-weight: 400;
+      line-height: 1.17;
+      letter-spacing: -.035em;
+    }
+    .statement strong { color: var(--green); font-weight: 700; }
+    .statement.center { text-align: center; }
+    .statement.small { font-size: var(--type-display); }
+
+    .paper-slide {
+      width: min(1400px, 94%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .paper-title {
+      width: 100%;
+      color: inherit;
+      text-decoration: none;
+    }
+    .paper-title:hover .statement { color: var(--green); }
+    .paper-authors {
+      margin-top: clamp(1.6rem, 3vh, 2.8rem);
+      color: var(--text-mid);
+      font-size: var(--type-body);
+      font-weight: 400;
+      text-align: center;
+    }
+    .paper-portrait {
+      display: block;
+      width: clamp(120px, 10vw, 165px);
+      height: clamp(120px, 10vw, 165px);
+      margin-top: clamp(1.4rem, 2.6vh, 2.4rem);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .image-stage {
+      width: min(1180px, 90%);
+      height: min(70vh, 700px);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .image-stage.wide-stage {
+      width: min(1500px, 97%);
+      height: min(74vh, 740px);
+    }
+
+    /* Fixed points idea -> outcome flow */
+    .fixed-points-flow {
+      width: min(1320px, 94%);
+      margin: 0 auto;
+      display: grid;
+      justify-items: center;
+      gap: clamp(.5rem, 1.2vh, 1rem);
+    }
+    .fp-idea { width: 100%; display: flex; justify-content: flex-start; }
+    .fp-idea img {
+      display: block;
+      width: min(1040px, 90%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .fp-arrow {
+      align-self: center;
+      color: var(--green);
+      font-size: var(--type-title);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .fp-outcome { width: 100%; display: flex; justify-content: flex-end; }
+    .fp-outcome img {
+      display: block;
+      height: min(56vh, 560px);
+      width: auto;
+      max-width: 90%;
+      margin-right: clamp(2rem, 9vw, 9rem);
+      padding: clamp(.7rem, 1.4vh, 1.4rem);
+      background: #fff;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .1);
+    }
+
+    /* Video stage */
+    .act-video-stage {
+      width: min(1280px, 90%);
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      max-height: min(66vh, 680px);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .act-video-stage iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .act-video-print-link { display: none; }
+
+    .source-link {
+      margin-top: .8rem;
+      color: var(--text-faint);
+      font-family: 'DM Sans', sans-serif;
+      font-size: var(--type-detail);
+      text-align: center;
+    }
+    .source-link a {
+      color: var(--text-mid);
+      text-decoration: underline;
+      text-underline-offset: .16em;
+    }
+
+    .system-stage {
+      width: min(1500px, 96%);
+      height: min(70vh, 700px);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .process-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) minmax(0, .8fr);
+      gap: clamp(.5rem, 1vw, 1rem);
+      align-items: end;
+    }
+    .process-column {
+      display: grid;
+      grid-template-rows: minmax(270px, 30vh) 104px;
+      align-items: end;
+      gap: clamp(.7rem, 1.3vh, 1.2rem);
+    }
+    .process-notes {
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-mid);
+      font-size: var(--type-detail);
+      font-weight: 400;
+      line-height: 1.35;
+      text-align: center;
+    }
+    .process-notes.stage-criteria {
+      font-size: var(--type-body);
+      line-height: 1.32;
+    }
+    .process-image-note {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      padding: .25rem;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .process-image-note img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .process-box {
+      position: relative;
+      z-index: 2;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 clamp(2.1rem, 3vw, 3.2rem);
+      border: 0;
+      background: linear-gradient(135deg, #fffdfa 0%, #e9e5e0 100%);
+      clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%, 24px 50%);
+      filter: drop-shadow(0 12px 20px rgba(128, 0, 0, .12));
+      color: var(--green);
+      font-family: 'DM Sans', sans-serif;
+      font-size: var(--type-body);
+      font-weight: 600;
+      text-align: center;
+      transition: width .65s cubic-bezier(.22, 1, .36, 1),
+                  background .65s ease,
+                  opacity .65s ease;
+    }
+    .process-column.muted .process-box {
+      border-color: var(--border-mid);
+      color: var(--text-mid);
+    }
+    .empty-note { visibility: hidden; }
+    .big-question {
+      width: min(1450px, 95%);
+      margin: clamp(1.4rem, 2.6vh, 2.5rem) auto 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+      text-align: center;
+    }
+
+    .question-stack {
+      width: min(1440px, 95%);
+      margin: clamp(1.4rem, 2vh, 2rem) auto 0;
+      display: grid;
+      gap: clamp(.9rem, 1.5vh, 1.35rem);
+    }
+    .question-line {
+      padding: clamp(.85rem, 1.35vh, 1.25rem) 0;
+      color: var(--text-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: 1.24;
+    }
+
+    .compact-process {
+      position: relative;
+      width: min(1370px, 92%);
+      margin: 0 auto clamp(1.5rem, 2.6vh, 2.6rem);
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) minmax(0, .8fr);
+      gap: clamp(.5rem, 1vw, 1rem);
+    }
+    .compact-process .process-box { height: 88px; }
+    .dynamic-process {
+      grid-template-columns: .8fr 1.4fr .8fr;
+      transition: grid-template-columns .75s cubic-bezier(.22, 1, .36, 1);
+    }
+    .pipeline-shift-slide.shifted .dynamic-process {
+      grid-template-columns: 1.25fr .5fr 1.25fr;
+    }
+    .pipeline-shift-slide.shifted .dynamic-process .process-box:nth-child(1),
+    .pipeline-shift-slide.shifted .dynamic-process .process-box:nth-child(3) {
+      background: linear-gradient(135deg, #fffdfa 0%, #e9e5e0 100%);
+    }
+    .pipeline-shift-slide.shifted .dynamic-process .process-box:nth-child(2) {
+      opacity: .62;
+      padding-right: 2.2rem;
+      padding-left: 2.2rem;
+      font-size: var(--type-detail);
+    }
+    .argument-stack {
+      width: min(1450px, 95%);
+      margin: 0 auto;
+      display: grid;
+      gap: clamp(1rem, 1.7vh, 1.6rem);
+    }
+    .argument {
+      color: var(--text-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: 1.24;
+    }
+    .argument .teal-emphasis {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .analogy-image {
+      width: min(1150px, 82%);
+      max-height: min(64vh, 650px);
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .inspiration {
+      margin-top: clamp(1rem, 2vh, 1.8rem);
+      color: var(--text-mid);
+      font-size: var(--type-detail);
+      font-weight: 400;
+      text-align: center;
+    }
+
+    /* Extended layouts for the NICE talk */
+    .maroon-divider { background: var(--bg) !important; color: var(--text); }
+    .maroon-divider .act-divider {
+      padding: clamp(3rem, 8vh, 6.5rem) 0;
+    }
+    .maroon-divider .act-title {
+      color: var(--text);
+      font-size: var(--type-display);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+      text-align: center;
+    }
+    .maroon-divider .act-sub {
+      margin-top: 0;
+      color: var(--text);
+      font-size: var(--type-display);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+      text-align: center;
+    }
+    .maroon-divider .gold { color: var(--green); font-weight: 700; }
+    .hero-word { color: var(--green); font: 700 var(--type-hero)/.9 'DM Sans',sans-serif; letter-spacing:-.06em; text-align:center; }
+    .acts-list { width:min(1150px,82%); margin:3.5rem auto 0; display:grid; gap:1rem; font:400 var(--type-title) 'DM Sans',sans-serif; }
+    .acts-list div { padding:.55rem 0; }
+    .acts-list span { display:inline; width:auto; margin-right:.45em; color:inherit; font-family:'DM Sans',sans-serif; font-weight: 600; }
+    .overview-title { color:var(--green); text-align:center; font-size:var(--type-title); font-weight:700; }
+    .subtitle { width:min(1200px,86%); margin:2rem auto 0; color:var(--text-mid); font-size:var(--type-body); line-height:1.45; text-align:center; }
+    .eyebrow { margin-bottom:1rem; color:var(--green); font:600 1.05rem 'DM Sans',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+    .two-col { width:min(1450px,96%); margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:clamp(2.5rem,5vw,5.5rem); align-items:center; }
+    .two-col.wide-right { grid-template-columns:.8fr 1.2fr; }
+    .two-col img { display:block; max-width:100%; max-height:62vh; margin:0 auto; object-fit:contain; }
+    .body-copy { color:var(--text-mid); font-size:var(--type-body); font-weight: 400; line-height:1.42; }
+    .body-copy.small { font-size:var(--type-detail); }
+    .body-copy strong { color:var(--text); font-weight:600; }
+    .rule-list { display:grid; gap:1.15rem; }
+    .rule { padding:0 0 1rem; }
+    .rule strong { display:block; margin-bottom:.2rem; color:var(--text); font:600 var(--type-body) 'DM Sans',sans-serif; }
+    .rule span { color:var(--text-mid); font-size:var(--type-detail); line-height:1.35; }
+    .paper-list { width:min(1420px,96%); margin:0 auto; display:grid; gap:1.25rem; }
+    .paper-row { padding-bottom:1rem; border-bottom:1px solid var(--border); }
+    .paper-row .kind { color:var(--green); font:600 .92rem 'DM Sans',sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    .paper-row h3 { margin:.3rem 0; }
+    .paper-row p { color:var(--text-mid); font-size:var(--type-detail); }
+    .plain-outline { width:min(1420px,94%); margin:0 auto; color:var(--text); font-size:var(--type-body); line-height:1.35; }
+    .plain-outline > ul { padding-left:1.15em; }
+    .plain-outline li { margin:.75rem 0; }
+    .plain-outline li::marker { color:var(--text); }
+    .plain-outline ul ul { margin-top:.65rem; padding-left:1.2em; font-size:.9em; }
+    .paper-inline { margin:.35rem 0 0; color:var(--text-mid); font-size:var(--type-detail); line-height:1.35; }
+    .paper-inline .paper-name { color:var(--text); font-weight: 600; }
+    .overview-focus [data-id],
+    .overview-focus [data-id] h2,
+    .overview-focus [data-id] strong,
+    .overview-focus [data-id] .paper-inline,
+    .overview-focus [data-id] .paper-name,
+    .overview-focus [data-id] a { transition:color .55s ease; }
+    .overview-focus .dim,
+    .overview-focus .dim h2,
+    .overview-focus .dim strong,
+    .overview-focus .dim .paper-inline,
+    .overview-focus .dim .paper-name,
+    .overview-focus .dim a { color:var(--text-faint); }
+    .overview-focus .focus-target { color:var(--green); }
+    .overview-focus .focus-target strong,
+    .overview-focus .focus-target .paper-inline,
+    .overview-focus .focus-target .paper-name,
+    .overview-focus .focus-target a { color:var(--green); }
+    .date-tag {
+      display:inline-block; margin-left:.7rem; padding:.15rem .6rem;
+      border:1px solid var(--border-mid); border-radius:999px; background:var(--surface);
+      color:var(--text-mid); font:400 var(--type-caption)/1.3 'DM Mono', monospace;
+      vertical-align:middle; transition:color .55s ease, border-color .55s ease, opacity .55s ease;
+    }
+    .date-tag.award-tag { margin-left:.4rem; color:#fff; background:var(--green); border-color:var(--green); font-family:'DM Sans',sans-serif; font-weight:600; }
+    .overview-focus .dim .date-tag { opacity:.55; }
+    .overview-focus .focus-target .date-tag.award-tag { color:#fff; }
+    .overview-focus .focus-target .date-tag { color:var(--green); border-color:var(--green); }
+    .modes { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .mode { padding:1.15rem 1.25rem; background:var(--surface); font-size:var(--type-detail); }
+    .timeline { width:min(1320px,94%); margin:1rem auto 0; position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem; }
+    .timeline:before { content:''; position:absolute; left:4%; right:4%; top:26px; height:3px; background:var(--border); }
+    .timepoint { position:relative; padding-top:4.5rem; color:var(--text-mid); font-size:var(--type-detail); line-height:1.35; text-align:center; }
+    .timepoint:before { content:''; position:absolute; top:13px; left:calc(50% - 14px); width:28px; height:28px; border-radius:50%; background:var(--green); box-shadow:0 0 0 8px #e9e5e0; }
+    .tier-list { width:min(1380px,94%); margin:0 auto; display:grid; gap:1.1rem; }
+    .tier { display:grid; grid-template-columns:4.5rem .85fr 1.25fr; gap:1.5rem; align-items:baseline; padding:1.15rem 0; border-bottom:1px solid var(--border); }
+    .tier-num { color:var(--green); font:700 1.2rem 'DM Sans',sans-serif; }
+    .tier strong { font:600 var(--type-body) 'DM Sans',sans-serif; }
+    .tier span { color:var(--text-mid); font-size:var(--type-detail); }
+    .code-compare { width:min(1450px,96%); margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+    .code-panel { padding:1.6rem; background:#251f1c; color:#f7eee8; }
+    .code-panel h3 { margin-bottom:1rem; color:#fff; }
+    .code-panel pre { margin:0; white-space:pre-wrap; font:600 var(--type-detail)/1.55 'DM Sans',sans-serif; }
+    .code-panel.good { background:#3a302b; }
+    .manager-flow { width:min(1400px,94%); margin:0 auto; display:grid; grid-template-columns:.8fr auto 1.2fr auto .8fr; gap:1rem; align-items:center; }
+    .manager-flow.expanded { grid-template-columns:.85fr auto .9fr auto 1.15fr auto .9fr; gap:.65rem; }
+    .flow-node { padding:1.2rem; background:var(--surface); border:1px solid var(--border); text-align:center; font-size:var(--type-detail); }
+    .flow-node.manager { color:#fff; background:var(--green); border-color:var(--green); }
+    .reader-stack { display:grid; gap:.55rem; }
+    .flow-arrow { color:var(--green); font:700 2.5rem 'DM Sans',sans-serif; text-align:center; }
+    .flow-tag { display:block; margin-bottom:.35rem; color:var(--green); font:600 var(--type-caption) 'DM Sans',sans-serif; letter-spacing:.04em; text-transform:uppercase; }
+    .flow-copy { display:block; color:var(--text); font-size:var(--type-detail); line-height:1.3; }
+    .manager-flow.expanded .reader-stack .flow-node { padding:.7rem .6rem; }
+    .fixed-flow { width:min(1380px,95%); margin:0 auto; display:grid; grid-template-columns:1.1fr auto .9fr; gap:1.2rem; align-items:center; }
+    .fixed-flow img { display:block; width:100%; max-height:64vh; object-fit:contain; }
+    .fixed-flow .outcome img { padding:1rem; box-sizing:border-box; background:#fff; border:1px solid var(--border); box-shadow:0 12px 30px rgba(70,20,20,.12); }
+    .video-stage { width:min(1200px,88%); margin:0 auto; aspect-ratio:16/9; max-height:64vh; background:#1e1917; border:0; }
+    .video-stage iframe { display:block; width:100%; height:100%; border:0; }
+    .process-bar { width:min(1370px,94%); margin:0 auto 2rem; display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:.8rem; }
+    .process-bar .process-box { color:#fff; background:var(--green); }
+    .process-bar .process-box:nth-child(2) { background:#5b0000; }
+    .line-stack { width:min(1400px,94%); margin:0 auto; display:grid; gap:.8rem; }
+    .line-stack p { margin:0; padding:.7rem 0; color:var(--text-mid); font-size:var(--type-body); line-height:1.3; }
+    .ecosystem { width:min(1400px,95%); margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+    .ecosystem article { padding:1.5rem; background:var(--surface); }
+    .ecosystem h3 { color:var(--green); margin-bottom:1rem; }
+    .ecosystem ul { color:var(--text-mid); font-size:var(--type-detail); line-height:1.35; }
+    .future-list { width:min(1350px,92%); margin:1rem auto 0; display:grid; gap:.8rem; }
+    .future-list p { margin:0; padding:.7rem 0; color:var(--text-mid); font-size:var(--type-body); line-height:1.3; }
+    .babel-stage { width:min(1350px,92%); margin:0 auto; padding:3rem; box-sizing:border-box; background:#251f1c; color:#f7eee8; }
+    .babel-stage .statement { color:#fff; }
+    .cycle-layout { width:min(1380px,94%); margin:0 auto; display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(4rem,8vw,8rem); align-items:center; }
+    .cycle-flow { position:relative; width:min(520px,100%); display:grid; justify-items:center; gap:0; }
+    .cycle-step { width:390px; padding:.65rem 1rem; box-sizing:border-box; border:2px solid var(--green); border-radius:6px; background:var(--surface); color:var(--text); font:600 var(--type-body) 'DM Sans',sans-serif; text-align:center; }
+    .cycle-arrow { position:relative; width:3px; height:38px; background:var(--green); font-size:0; line-height:0; }
+    .cycle-arrow::after { content:''; position:absolute; left:-5px; bottom:0; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:9px solid var(--green); }
+    .cycle-loop { position:absolute; z-index:2; top:34px; bottom:34px; left:calc(50% + 210px); width:48px; border-top:3px solid var(--green); border-right:3px solid var(--green); border-bottom:3px solid var(--green); border-radius:0 20px 20px 0; pointer-events:none; }
+    .cycle-loop::before { content:''; position:absolute; bottom:-3px; left:-15px; width:15px; height:3px; background:var(--green); }
+    .cycle-loop::after { content:''; position:absolute; top:-9px; left:-14px; width:0; height:0; border-top:8px solid transparent; border-bottom:8px solid transparent; border-right:14px solid var(--green); }
+    .cycle-notes { display:grid; gap:1.8rem; color:var(--text-mid); font-size:var(--type-body); line-height:1.35; }
+    .harness-notes { display:grid; gap:1.45rem; }
+    .harness-notes strong { display:block; margin-bottom:.25rem; color:var(--text); font:600 var(--type-detail) 'DM Sans',sans-serif; }
+    .harness-notes span { color:var(--text-mid); font-size:var(--type-detail); line-height:1.35; }
+    .review-question { width:min(1350px,92%); margin:0 auto; color:var(--text); font:400 var(--type-body)/1.35 'DM Sans',sans-serif; }
+    .review-approaches { width:min(1400px,95%); margin:clamp(2rem,4vh,3.5rem) auto 0; display:grid; grid-template-columns:1fr 1fr; gap:clamp(2.5rem,5vw,5rem); align-items:start; }
+    .review-approach { color:var(--text-mid); font-size:var(--type-body); line-height:1.4; }
+    .review-approach strong { display:block; margin-bottom:.35rem; color:var(--text); font:600 var(--type-body) 'DM Sans',sans-serif; }
+    .review-approach pre { margin:.7rem 0 0; padding:1.25rem 1.35rem; background:var(--surface); color:var(--text); white-space:pre-wrap; font:600 var(--type-caption)/1.55 'DM Sans',sans-serif; }
+    .sair-idea { width:min(1400px,94%); margin:0 auto; color:var(--text-mid); font-size:var(--type-body); line-height:1.35; }
+    .sair-idea strong { color:var(--text); font-weight:600; }
+    .sair-results { width:min(1420px,96%); margin:clamp(1.5rem,3vh,2.5rem) auto 0; }
+    .sair-results-title { margin-bottom:1rem; color:var(--text); font:600 var(--type-detail) 'DM Sans',sans-serif; }
+    .sair-images { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,4vw,4rem); align-items:center; }
+    .sair-images img { display:block; max-width:100%; max-height:min(48vh,490px); margin:0 auto; object-fit:contain; }
+    .sair-result-column { display:flex; flex-direction:column; align-items:flex-start; }
+    .sair-rank { margin:-.35rem 0 .75rem; color:var(--green); font:700 var(--type-title) 'DM Sans',sans-serif; }
+    .sair-result-column img { max-height:min(40vh,410px); }
+
+
+    /* Shared typography: one prose family, three weights, shared size roles. */
+    .reveal { font-weight: 400; }
+    .statement { font-size: var(--type-statement); }
+    .statement.small { font-size: var(--type-display); }
+    .hero-word { font-size: var(--type-word); }
+    .reveal .statement strong { font-weight: 700; }
+    .reveal strong, .reveal b { font-weight: 600; }
+    .reveal h1, .reveal h2, .reveal h3 { font-weight: 700; }
+    .reveal .slides .act-header h2 { font-size: var(--type-title); }
+    .reveal pre, .reveal code, .review-approach pre, .code-panel pre {
+      font-family: 'DM Mono', monospace;
+      font-size: var(--type-caption);
+      font-weight: 400;
+    }
+    .flow-tag { font-family: 'DM Sans', sans-serif; font-size: var(--type-detail); text-transform: none; letter-spacing: 0; }
+    .rule strong, .harness-notes strong, .review-approach strong { font-size: var(--type-body); font-weight: 600; }
+    .rule span, .harness-notes span { font-size: var(--type-detail); }
+    .source-link, .paper-authors, .inspiration { font-family: 'DM Sans', sans-serif; font-size: var(--type-detail); }
+    .living-copy { width:min(1400px,92%); margin:0 auto; }
+    .submission-charts { width:min(1640px,100%); margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .submission-charts img { display:block; width:100%; height:auto; }
+    .living-copy .body-copy,
+    .living-copy .source-link { color:var(--text); }
+    .living-copy .source-link a { color:var(--green); }
+    .living-copy > p { margin:0 0 2rem; }
+    .living-copy .rule-list { margin-bottom:2rem; }
+    .living-results { font-size:var(--type-body); line-height:1.4; }
+    .scientist-examples { width:min(1480px,96%); margin:0 auto; display:grid; grid-template-columns:1.1fr 1fr; gap:3rem; align-items:center; }
+    .scientist-stack { display:grid; gap:1.25rem; }
+    .scientist-examples img { display:block; width:100%; max-width:100%; height:auto; object-fit:contain; }
+
+    .statement.evaluation-heading { width: 100%; max-width: 1500px; font-size: var(--type-title); white-space: nowrap; }
+    .living-points { margin: 0 0 2rem; padding-left: 1.2em; }
+    .living-points li { margin: 0 0 1.25rem; }
+
+    /* Image-led slides use the entire remaining canvas, including upscaling. */
+    .reveal .slides section.media-slide {
+      padding: 64px 56px 36px;
+      gap: 12px;
+      justify-content: flex-start;
+    }
+    .media-slide > .act-header { width: 100%; margin: 0; flex: 0 0 auto; }
+    .media-slide > .statement,
+    .media-slide > .body-copy,
+    .media-slide > .source-link,
+    .media-slide > .inspiration { flex: 0 0 auto; margin-top: 0 !important; margin-bottom: 0 !important; }
+    .media-slide > .image-stage,
+    .media-slide > .image-stage.wide-stage {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      margin: 0;
+    }
+    .media-slide > .image-stage img {
+      position: absolute;
+      inset: 0 4% 8%;
+      width: 92% !important;
+      height: 92% !important;
+      max-width: 92% !important;
+      max-height: 92% !important;
+      margin: 0;
+      object-fit: contain;
+      object-position: center top;
+    }
+
+    .media-slide > .image-stage img.concurrent-work-image {
+      inset: 0 15% 30%;
+      width: 70% !important;
+      height: 70% !important;
+      max-width: 70% !important;
+      max-height: 70% !important;
+    }
+
+    /* SAI figures are cropped to the chart; frame them as a card that hugs the image. */
+    img.sai-card {
+      box-sizing: border-box;
+      padding: clamp(1.2rem, 2.4vh, 2rem) clamp(1.4rem, 2vw, 2.2rem);
+      background: #fafaf8;
+      border: 1px solid #e6e3de;
+      border-radius: 16px;
+    }
+    .media-slide > .image-stage { align-items: flex-start; }
+    .media-slide > .image-stage img.sai-card {
+      position: static;
+      width: auto !important;
+      height: auto !important;
+      max-width: 92% !important;
+      max-height: 92% !important;
+    }
+
+    /* Image with captions: size the image to its content and center the group. */
+    .reveal .slides section.media-slide.caption-slide,
+    .print-pdf .reveal .slides section.media-slide.caption-slide { justify-content: center !important; }
+    .media-slide.caption-slide > .image-stage { flex: 0 0 auto; }
+    .media-slide.caption-slide > .image-stage img {
+      position: static;
+      width: min(1480px, 92%) !important;
+      height: auto !important;
+      max-width: none !important;
+      max-height: 680px !important;
+      margin: 0 auto;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-1, .anim-2, .anim-3, .anim-4 {
+      opacity: 0;
+      animation: slideIn .62s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    .anim-1 { animation-delay: .08s; }
+    .anim-2 { animation-delay: .23s; }
+    .anim-3 { animation-delay: .38s; }
+    .anim-4 { animation-delay: .53s; }
+
+    .video-print-link {
+      display: none;
+      width: min(1200px,88%);
+      height: 650px;
+      margin: 0 auto;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-size: var(--type-detail);
+    }
+    .video-print-link img { width: 100%; height: 580px; object-fit: contain; }
+    @page { size: 1720px 1075px; margin: 0; }
+    /* Fixed slide geometry and visible final states, following infrastructure_pitch.html. */
+    .print-pdf .reveal-viewport,
+    .print-pdf .reveal,
+    .print-pdf .reveal .slides { width: 1720px !important; height: 1075px !important; }
+    .print-pdf .reveal .slides section,
+    .print-pdf .reveal .slides section.present,
+    .print-pdf .reveal .slides section.past,
+    .print-pdf .reveal .slides section.future {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      position: relative !important;
+      padding: var(--slide-pad-y) var(--slide-pad-x) !important;
+      width: 1720px !important;
+      height: 1075px !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+      top: auto !important;
+      left: auto !important;
+      margin: 0 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+    }
+    .print-pdf .reveal .slides section.media-slide {
+      justify-content: flex-start !important;
+      padding: 64px 56px 36px !important;
+      gap: 12px;
+    }
+    .print-pdf .reveal .slides { overflow: visible !important; }
+    .print-pdf [class*="anim-"], .print-pdf .fragment {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+    }
+    .print-pdf .video-stage { display: none !important; }
+    .print-pdf .video-print-link { display: flex !important; }
+    .print-pdf .pipeline-shift-slide .dynamic-process { grid-template-columns: 1.25fr .5fr 1.25fr; }
+    .print-pdf .pipeline-shift-slide .dynamic-process .process-box:nth-child(2) {
+      opacity: .62; padding-right:2.2rem; padding-left:2.2rem; font-size:var(--type-detail);
+    }
+    .print-pdf .controls, .print-pdf .progress { display: none !important; }
+    @media print {
+      html, body { margin:0 !important; overflow:visible !important; }
+      * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      html:not(.print-pdf) .reveal,
+      html:not(.print-pdf) .reveal .slides { height:auto !important; position:static !important; transform:none !important; }
+      html:not(.print-pdf) .reveal .slides > section { break-after:page; break-inside:avoid; }
+      html:not(.print-pdf) .reveal .slides > section:last-child { break-after:auto; }
+      .reveal .slide-number { display:none !important; }
+    }
+
+    /* Placeholder for figures still to be added. */
+    .placeholder-stage {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 92%;
+      margin: 0 auto 4%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed var(--border-mid);
+      border-radius: 10px;
+      color: var(--text-faint);
+      font-size: var(--type-body);
+    }
+    .about-list { font-size: var(--type-body); }
+    .about-list li { margin: 1.5rem 0; }
+    .reveal .plain-statement strong { color: inherit; }
+    .tool-links { margin-top: clamp(2.5rem, 5vh, 4rem); display: flex; justify-content: center; gap: clamp(2.5rem, 5vw, 5rem); font-size: var(--type-body); font-weight: 600; }
+    .fp-arrow-label { font-size: var(--type-body); font-weight: 600; vertical-align: middle; }
+
+    /* Research overview: human and AI, applications above, foundations below. Black and gray only. */
+    .research-map { width: min(1640px, 98%); margin: 0 auto; display: grid; gap: clamp(1.2rem, 2.4vh, 2rem); justify-items: center; }
+    .rm-apps { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 2.5vw, 2.5rem); }
+    .rm-box { box-sizing: border-box; padding: 1.2rem 1.5rem 1.4rem; border: 1px solid var(--border-mid); border-radius: 12px; }
+    .rm-box-title { font-size: var(--type-body); font-weight: 700; text-align: center; margin-bottom: .6rem; }
+    .rm-topic { margin-top: .8rem; line-height: 1.3; }
+    .rm-topic-name { font-size: var(--type-detail); font-weight: 600; }
+    .rm-cite { color: var(--text-faint); font-size: 15px; }
+    .rm-cite span { white-space: nowrap; }
+    .rm-cite a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
+    .rm-agents { display: flex; align-items: center; gap: clamp(2rem, 4vw, 4rem); }
+    .rm-agents img { display: block; height: 230px; width: auto; }
+    .rm-arrow { width: 360px; height: 48px; color: var(--text); }
+    .rm-arrow line { stroke: currentColor; stroke-width: 5; }
+    .rm-foundation { width: calc((100% - clamp(1.5rem, 2.5vw, 2.5rem)) / 2); }
+
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  // Automating Verification outline; `focus` highlights one item and dims the rest.
+  const verificationOutline = (focus, autoAnimate) => {
+    const cls = id => !focus ? '' : id === focus ? ' class="focus-target"' : ' class="dim"';
+    return `<section${autoAnimate ? ' data-auto-animate' : ''}${focus ? ' class="overview-focus"' : ''}><div class="act-header${focus ? ' dim' : ''}" data-id="overview-title"><h2>Automating Verification</h2></div><div class="plain-outline"><ul><li${cls('build-agent')} data-id="build-agent"><strong>Building replication agent</strong><span class="date-tag">Jun 2026</span><div class="paper-inline"><a class="paper-name" href="https://arxiv.org/abs/2607.02931v1">VERITAS: Towards a General-Purpose Replication Tool for Scientific Research</a> — Haokun Liu, Filbert Aurelian Tjiaranata, Chenhao Tan</div></li><li data-id="evaluation"><strong>Evaluation</strong><ul><li${cls('icml-replication')} data-id="icml-replication"><strong>Replicating ICML Oral papers</strong><span class="date-tag">Jul 2026</span><div class="paper-inline"><a href="https://sai.science/blog/how-much-science-is-verifiable">sai.science/blog/how-much-science-is-verifiable</a></div></li><li${cls('human-evaluation')} data-id="human-evaluation"><strong>Evaluating against human results and judgments</strong><span class="date-tag">Jan 2026</span><span class="date-tag award-tag">Best Poster Award</span><div class="paper-inline"><a class="paper-name" href="https://arxiv.org/abs/2602.18458">The Story is Not the Science: Execution-Grounded Evaluation of Mechanistic Interpretability Research</a> — Xiaoyan Bai, Alexander Baumgartner, Haojia Sun, Ari Holtzman, Chenhao Tan</div></li></ul></li></ul></div></section>`;
+  };
+
+  const niceSlides = [
+    `<section><div class="title-layout"><h1 class="anim-1">Science in the Age of AI</h1><div class="title-bottom anim-2"><div class="title-meta"><strong>Chenhao Tan</strong><br>Chicago Human+AI Lab &amp; SAI Labs<br><a href="https://chenhaot.com">chenhaot.com</a><br>chenhao@uchicago.edu, @ChenhaoTan</div><div class="title-logos"><div class="title-logo"><img src="resources/chai.jpg" alt="Chicago Human+AI Lab"></div><div class="title-logo"><img src="resources/sai.png" alt="SAI"></div></div></div></div></section>`,
+    `<section><div class="research-map"><div class="rm-apps fragment fade-in" data-fragment-index="1"><div class="rm-box"><div class="rm-box-title">Decision Making</div><div class="rm-topic"><span class="rm-topic-name">Healthcare</span> <span class="rm-cite">(e.g., <span>Nature Communications 2025</span>, <span>FAccT 2025</span>, <span>ML4H 2023</span>)</span></div><div class="rm-topic"><span class="rm-topic-name">Persuasion</span> <span class="rm-cite">(e.g., <span>ACL 2023</span>, <span>TACL 2019</span>, <span>WWW 2016</span>)</span></div><div class="rm-topic"><span class="rm-topic-name">Political communication</span> <span class="rm-cite">(e.g., <span>PNAS Nexus 2024</span>, <span>Findings of EMNLP 2023</span>, <span>ICWSM 2016</span>)</span></div></div><div class="rm-box"><div class="rm-box-title">Scientific Discovery</div><div class="rm-topic"><span class="rm-topic-name">AI scientists</span> <span class="rm-cite">(e.g., <span><a href="https://github.com/ChicagoHAI/neurico" target="_blank" rel="noopener">NeuriCo</a></span>, <span><a href="https://arxiv.org/abs/2607.02931v1" target="_blank" rel="noopener">VERITAS</a></span>, <span>ACL 2025</span>)</span></div><div class="rm-topic"><span class="rm-topic-name">Interdisciplinary collaboration (sciences, social sciences)</span> <span class="rm-cite">(e.g., <span><a href="https://livingscience.ai" target="_blank" rel="noopener">LivingScience</a></span>, <span><a href="https://www.youtube.com/watch?v=qiRSwn0fn04" target="_blank" rel="noopener">NeuriCo-battery</a></span>, <span><a href="https://virtualcellchallenge.org" target="_blank" rel="noopener">Virtual Cell Challenge</a></span>, <span>ICML Workshop 2026</span>)</span></div></div></div><div class="rm-agents anim-1"><img src="resources/human.png" alt="Human"><svg class="rm-arrow" viewBox="0 0 300 40" aria-hidden="true"><defs><marker id="rm-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><line x1="15" y1="20" x2="285" y2="20" marker-start="url(#rm-head)" marker-end="url(#rm-head)"/></svg><img src="resources/ai.png" alt="AI"></div><div class="rm-box rm-foundation fragment fade-in" data-fragment-index="1"><div class="rm-box-title">Understanding and Improving AI</div><div><div class="rm-topic"><span class="rm-topic-name">Causal reasoning</span> <span class="rm-cite">(e.g., <span>NeurIPS 2026a</span>, <span>ICLR 2026</span>, <span>TMLR 2024</span>)</span></div><div class="rm-topic"><span class="rm-topic-name">Interpretability/explanations</span> <span class="rm-cite">(e.g., <span>NeurIPS 2026b</span>, <span>TMLR 2023</span>, <span>FAccT 2020</span>)</span></div><div class="rm-topic"><span class="rm-topic-name">AI alignment/safety</span> <span class="rm-cite">(e.g., <span>ICML 2026</span>, <span>EMNLP 2026</span>, <span>NeurIPS 2025</span>)</span></div></div></div></div></section>`,
+    `<section data-auto-animate><div class="hero-word" data-id="ai-scientists-title">AI Scientists</div></section>`,
+    `<section data-auto-animate><div style="width:min(1320px,90%);margin:0 auto"><h2 class="overview-title" data-id="ai-scientists-title">AI Scientists</h2><div class="plain-outline about-list" style="width:100%;margin-top:3rem"><ul><li class="anim-1">Short-term Challenges and Opportunities</li><li class="anim-2">Long-term Directions and Speculations</li></ul></div></div></section>`,
+    `<section class="maroon-divider"><div class="act-divider"><div class="act-title anim-1">Short-term</div><div class="act-sub anim-2">Challenges and Opportunities</div></div></section>`,
+    `<section><div class="act-header anim-1"><h2>Exploding number of submissions</h2></div><div class="submission-charts anim-2"><img src="resources/neurips_submission.png" alt="NeurIPS total submissions from 2013 to 2026"><img src="resources/iclr_submission.png" alt="ICLR total submissions from 2017 to 2027"></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Review Death Spiral</h2></div><div class="image-stage wide-stage anim-2"><img src="resources/review_death_spiral.png" alt="Review death spiral: AI production tools flood venues with papers, overloading reviewers, turning review into a lottery, so spam pays off"></div><div class="source-link anim-3"><a href="https://openaireview.org/assets/review-death-spiral.pdf" target="_blank" rel="noopener">AI-Assisted Reviewing is Necessary for Avoiding the Review Death Spiral</a></div></section>`,
+    `<section><div class="statement small center anim-1">We need to improve review <strong>precision</strong><br>(with the help of AI)</div></section>`,
+    `<section class="media-slide"><div class="statement small center evaluation-heading anim-1">Current evaluation primarily depends on the <strong>paper</strong></div><div class="image-stage anim-2"><img src="resources/paper_example.png" alt="Example scientific paper"></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Execution reveals failures the narrative alone misses</h2></div><div class="image-stage wide-stage anim-2"><img src="resources/mechaeval_motivation.jpg" alt="Motivation for execution-grounded evaluation"></div></section>`,
+    verificationOutline(null, true),
+    verificationOutline('icml-replication', true),
+    `<section><div class="statement center anim-1">What can we learn from replicating a whole conference?</div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>ICML 2026 replication</h2></div><div class="image-stage wide-stage anim-2"><img class="sai-card" src="resources/icml_results.png" alt="ICML 2026 replication results"></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Errors are often consequential</h2></div><div class="image-stage wide-stage anim-2"><img class="sai-card" src="resources/score_distribution.png" alt="Distribution of ICML 2026 replication scores"></div></section>`,
+    `<section><div class="act-header anim-1"><h2>Why replications fail</h2></div><div class="two-col" style="grid-template-columns:1.3fr .7fr"><img class="sai-card" style="width:100%" src="resources/icml_reasons.png" alt="Reasons ICML replications fail"><div class="body-copy fragment fade-in">One paper claimed 0.77% parameter training.<br><br>The code actually trained 6.31%—an 8× gap invisible from the manuscript alone.</div></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>AI review vs. human review</h2></div><div class="image-stage wide-stage anim-2"><img class="sai-card" src="resources/icml_human.png" alt="Comparison of AI and human review"></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Verification has a price</h2></div><div class="image-stage wide-stage anim-2"><img class="sai-card" src="resources/icml_price.png" alt="Cost of scientific verification"></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Recent Work from King and Worthington</h2></div><div class="image-stage wide-stage anim-2"><img src="resources/king.png" alt="Pairwise rankings and individual ratings of AI versus human article reviews"></div><div class="source-link anim-3"><a href="https://gking.harvard.edu/peerless/" target="_blank" rel="noopener">AI Article Reviews Dominate Human Peer Reviews at Their Best: Evidence and Policy Choices</a></div></section>`,
+    verificationOutline('human-evaluation', false),
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Unified research outputs</h2></div><div class="image-stage wide-stage anim-2"><img src="resources/eval_framework.png" alt="Unified research output evaluation framework"></div></section>`,
+    `<section><div class="act-header anim-1"><h2>Why start with mechanistic interpretability?</h2></div><div class="two-col wide-right"><div class="rule-list"><div class="rule anim-1"><strong>In silico experiments</strong><span>Most experiments can run computationally.</span></div><div class="rule anim-2"><strong>Causal testability</strong><span>Claims can be probed through interventions.</span></div><div class="rule anim-3"><strong>Patterned methodology</strong><span>Recurring methods make evaluation comparable.</span></div></div><img class="anim-2" src="resources/eval_framework.png" alt="Unified research outputs"></div></section>`,
+    `<section><div class="act-header anim-1"><h2>Experiment Setup</h2></div><div class="two-col"><div class="plain-outline" style="width:100%">30 research outputs<ul><li>Replication tasks</li><li>Open-ended questions</li><li>Human paper + repos</li></ul></div><div class="plain-outline fragment fade-in" style="width:100%">Human evaluation<ul><li>End-to-end replication</li><li>Rating agent evaluations</li><li>Check-list based evaluation</li></ul></div></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>MechEvalAgent catches what humans miss</h2></div><div class="image-stage wide-stage anim-2"><img src="resources/agent_vs_human.jpg" alt="Agent versus human evaluation results"></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Agreement is high; and execution is necessary</h2></div><div class="image-stage wide-stage anim-2"><img src="resources/agreement.jpg" alt="Agreement analysis"></div></section>`,
+    `<section><div class="statement center anim-1 plain-statement">AI agents can raise the floor of <strong>evaluating scientific research</strong></div><div class="tool-links fragment fade-in"><a href="https://github.com/ChicagoHAI/OpenAIReview" target="_blank" rel="noopener">OpenAIReview</a><a href="https://sai.science" target="_blank" rel="noopener">SAI Review</a><a href="https://openaireview.org" target="_blank" rel="noopener">OpenVerification</a></div></section>`,
+    `<section><div class="act-header anim-1"><h2>Living Science</h2></div><div class="living-copy"><p class="body-copy anim-2">Papers are not the final destination of any research</p><ul class="body-copy living-points"><li class="anim-2">Reproduce and extend: SAI’s replication agent checks key findings, then updates the analysis where possible.</li><li class="anim-3">Keep the evidence open source and build a community.</li></ul><div class="source-link" style="font-size:var(--type-body)">Check out <a href="https://livingscience.ai">livingscience.ai</a>.</div></div></section>`,
+    `<section><div class="act-header anim-1"><h2>Living Science: minimum wages through 2024</h2></div><div class="two-col anim-2" style="width:min(1500px,97%);grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:2.5rem"><img src="resources/living_minimum_wages.png" alt="Living Science comparison of employment changes by wage bin for minimum-wage increases in 1979–2016 and 2016–2024, with 95% confidence intervals" style="width:100%;max-height:690px;object-fit:contain"><div class="body-copy living-results"><div style="margin-bottom:1.6rem">Extension of Cengiz et al. (2019)<br><strong>236 increases</strong><br>pooled over 1979–2024</div><div style="margin-bottom:1.6rem"><strong >+4.6%</strong><br>affected wages</div><div><strong >−1.1%</strong><br>affected employment<br><span>Statistically indistinguishable from zero</span></div></div></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Concurrent work</h2></div><div class="image-stage wide-stage anim-2"><img class="concurrent-work-image" src="resources/mit_workflow.png" alt="An LLM Workflow That Reproduces, Improves, and Extends Published Economics Research, Matthew Schwartz, Isaiah Andrews, and Jesse M. Shapiro, September 2026"></div></section>`,
+    `<section><div class="act-header anim-1"><h2>Long-term directions and challenges</h2></div><div class="plain-outline about-list"><ul><li class="anim-2">Autonomous AI Scientists and its impact at my group</li><li class="anim-3">Long-term dynamics</li></ul></div></section>`,
+    `<section><div class="act-header anim-1"><h2>Example Project: Fixed Point of AI Revision</h2></div><div class="fixed-points-flow"><div class="fp-idea anim-2"><img src="resources/fixed_points_idea.png" alt="Fixed Points of AI Revision — research idea"></div><div class="fp-arrow fragment fade-in" data-fragment-index="1">↘ <span class="fp-arrow-label">NeuriCo</span></div><div class="fp-outcome fragment fade-up" data-fragment-index="1"><img src="resources/fixed_points_outcome.jpeg" alt="Fixed Points of AI Revision — resulting paper"></div></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Example Project: Use mechanistic interpretability to study what MOLFormer learned during pretraining</h2></div><div class="image-stage wide-stage anim-2"><img src="resources/mechinterp.png" alt="Mechanistic interpretability study of MOLFormer"></div><div class="source-link anim-3" style="color:var(--text-mid);font-family:'DM Sans',sans-serif">Accepted at ICML MechInterp Workshop</div></section>`,
+    `<section><div class="act-header anim-1"><h2>Example Project: SAIR Challenge</h2></div><div class="sair-idea anim-2"><strong>Idea:</strong> Generate a cheat sheet for the Math Distillation Challenge</div><div class="sair-results fragment fade-in" data-fragment-index="1"><div class="sair-images"><img src="resources/sair.png" alt="SAIR Math Distillation Challenge output"><div class="sair-result-column"><div class="sair-results-title">After a few rounds</div><div class="sair-rank">13 / 1061</div><img src="resources/sair_ranking.png" alt="SAIR Challenge ranking"></div></div></div></section>`,
+    `<section class="media-slide"><div class="act-header anim-1"><h2>Example Project: SAIR Challenge</h2></div><div class="image-stage wide-stage anim-2"><img src="resources/emnlp.png" alt="EMNLP paper developed from the SAIR Challenge project"></div><div class="body-copy anim-3" style="margin:.25rem auto 1rem;text-align:center">After a lot of extension, Andrew extended this to an EMNLP paper</div></section>`,
+    `<section><div class="act-header anim-1"><h2>The explosion of AI Scientists</h2></div><div class="scientist-examples" style="grid-template-columns:minmax(0,1000px);justify-content:center"><div class="scientist-stack anim-2"><img src="resources/sakana.png" alt="Sakana AI research article"><img src="resources/futurehouse.png" alt="FutureHouse scientific discovery article"><img src="resources/google.png" alt="Google Co-Scientist article"></div></div></section>`,
+    `<section><div class="act-header anim-1"><h2>A Community of Autonomous AI Scientists</h2></div><div class="video-stage anim-2"><iframe id="agent4science-player" data-src="https://www.youtube.com/embed/LzLyHxnuJvQ?enablejsapi=1&amp;rel=0" title="A Community of Autonomous AI Scientists" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="video-print-link" href="https://www.youtube.com/watch?v=LzLyHxnuJvQ"><img src="resources/agent4science_video.jpg" alt="Agent4Science video thumbnail"><span>Watch: youtube.com/watch?v=LzLyHxnuJvQ</span></a><div class="source-link anim-3"><a href="https://agent4science.org" target="_blank" rel="noopener">agent4science.org</a></div></section>`,
+    `<section class="maroon-divider"><div class="act-divider"><div class="act-title anim-1">What will the future look like?</div><div class="act-sub anim-2"><span class="gold">Mirage</span> and/or <span class="gold">Alignment</span></div></div></section>`,
+    `<section><div class="paper-slide"><a class="paper-title anim-1" href="https://chenhaot.com/papers/mirage_ai_scientist.pdf"><div class="statement center small">The Mirage of Autonomous AI Scientists</div></a><div class="paper-authors anim-2">Chenhao Tan, Haokun Liu</div><img class="paper-portrait anim-3" src="resources/haokun.jpg" alt="Haokun Liu"></div></section>`,
+    `<section class="media-slide"><div class="image-stage anim-1"><img src="resources/neurio_example.png" alt="NeuriCo generated research repositories"></div></section>`,
+    `<section data-transition="none"><div class="system-stage"><div class="process-row pipeline-row has-left-link has-right-link"><div class="process-column muted"><div class="process-notes empty-note">.</div><div></div></div><div class="process-column anim-2"><div class="process-notes process-image-note"><img src="resources/neurio_example.png" alt="NeuriCo generated research repositories"></div><div class="process-box">Production</div></div><div class="process-column muted"><div class="process-notes empty-note">.</div><div></div></div></div></div></section>`,
+    `<section data-transition="none"><div class="system-stage"><div class="process-row pipeline-row has-left-link has-right-link"><div class="process-column muted"><div class="process-notes empty-note">.</div><div></div></div><div class="process-column"><div class="process-notes process-image-note"><img src="resources/neurio_example.png" alt="NeuriCo generated research repositories"></div><div class="process-box">Production</div></div><div class="process-column muted"><div class="process-notes empty-note">.</div><div></div></div></div><div class="big-question anim-1">What is the utility if AI scientists generate millions of papers that no one reads?</div></div></section>`,
+    `<section data-transition="none"><div class="system-stage"><div class="process-row pipeline-row has-right-link"><div class="process-column muted"><div class="process-notes empty-note">.</div><div></div></div><div class="process-column"><div class="process-notes process-image-note"><img src="resources/neurio_example.png" alt="NeuriCo generated research repositories"></div><div class="process-box">Production</div></div><div class="process-column anim-1"><div class="process-notes stage-criteria">Attention<br>Coherence<br>Reproducibility<br>...</div><div class="process-box">Evaluation</div></div></div></div></section>`,
+    `<section data-transition="none"><div class="system-stage"><div class="process-row pipeline-row has-right-link"><div class="process-column muted"><div class="process-notes empty-note">.</div><div></div></div><div class="process-column"><div class="process-notes process-image-note"><img src="resources/neurio_example.png" alt="NeuriCo generated research repositories"></div><div class="process-box">Production</div></div><div class="process-column"><div class="process-notes stage-criteria">Attention<br>Coherence<br>Reproducibility<br>...</div><div class="process-box">Evaluation</div></div></div><div class="big-question anim-1">What is going to pay for AI scientists to conduct research?</div></div></section>`,
+    `<section data-transition="none"><div class="system-stage"><div class="process-row pipeline-row has-left-link has-right-link"><div class="process-column anim-1"><div class="process-notes stage-criteria">Funding<br>Research idea<br>Hypothesis<br>...</div><div class="process-box">Selection</div></div><div class="process-column"><div class="process-notes process-image-note"><img src="resources/neurio_example.png" alt="NeuriCo generated research repositories"></div><div class="process-box">Production</div></div><div class="process-column"><div class="process-notes stage-criteria">Attention<br>Coherence<br>Reproducibility<br>...</div><div class="process-box">Evaluation</div></div></div></div></section>`,
+    `<section data-transition="none"><div class="compact-process pipeline-bar"><div class="process-box">Selection</div><div class="process-box">Production</div><div class="process-box">Evaluation</div></div><div class="question-stack"><div class="question-line anim-1">What is the utility if AI scientists generate millions of papers that no one reads?</div><div class="question-line anim-2">What is going to pay for AI scientists to conduct research?</div><div class="question-line fragment fade-in">Science is about resource allocation; AI scientists cannot be accountable for that.</div></div></section>`,
+    `<section class="pipeline-shift-slide" data-transition="none"><div class="compact-process pipeline-bar dynamic-process"><div class="process-box">Selection</div><div class="process-box">Production</div><div class="process-box">Evaluation</div></div><div class="argument-stack"><div class="argument primary">AI scientists will not advance science <span class="teal-emphasis">autonomously</span>.</div><div class="argument role-shift fragment fade-in">The role of scientists will shift towards selection and evaluation.</div><div class="argument fragment fade-in">AI development has been optimized for autonomous production, but we need to advance AI for human-AI selection/evaluation.</div></div></section>`,
+    `<section class="media-slide caption-slide"><div class="image-stage anim-1"><img src="resources/burger.png" alt="Burger analogy for balancing selection, production, and evaluation"></div><div class="inspiration anim-2">Inspired by Arvind Narayanan and Sayash Kapoor</div></section>`,
+    `<section class="media-slide caption-slide"><div class="image-stage anim-1"><img src="resources/kitkat.png" alt="KitKat analogy for balancing selection, production, and evaluation"></div><div class="body-copy anim-2" style="margin:clamp(1.2rem,2.2vh,2rem) auto 0;text-align:center;line-height:1.5">Chocolate → Selection and Evaluation<br>Crispy wafer → Production</div><div class="inspiration anim-3">Inspired by Arvind Narayanan and Sayash Kapoor</div></section>`,
+    `<section><div class="act-divider" style="text-align:center"><div class="act-title anim-1">What will the future look like?<br>Mirage and/or <span class="title-accent">Alignment</span></div><div class="act-sub anim-2" style="text-align:left">This is the Agent4Science scenario. Humans only need to click an approval button, and then AI scientists do everything. Or, in the even more extreme case, humans may no longer click a button.</div><div class="alignment-punch fragment fade-in">We need to get alignment right!</div></div></section>`,
+    `<section><div class="act-header anim-1"><h2 style="text-align:center">Science in the Age of AI</h2></div><div class="plain-outline about-list"><ul><li class="anim-1">Peer review is under strain, and AI agents can raise the floor of verifying scientific research. It is also a great opportunity to rethink the role of papers.</li><li class="anim-2">The role of scientists shifts toward selection and evaluation, and we need to get alignment right to build a future for AI scientists and human scientists.</li></ul></div></section>`
+  ];
+
+  document.querySelector('.reveal .slides').innerHTML = niceSlides.join('');
+
+  const printMode = new URLSearchParams(location.search).has('print-pdf');
+  const printLayout = document.createElement('style');
+  printLayout.media = printMode ? 'all' : 'print';
+  printLayout.textContent = document.querySelector('style').textContent.replace(
+    /([\d.]+)(vw|vh)\b/g,
+    (_, value, unit) => `${Number(value) * (unit === 'vw' ? 17.2 : 10.75)}px`
+  );
+  document.head.appendChild(printLayout);
+  if (printMode) {
+    document.documentElement.classList.add('print-pdf');
+    document.querySelectorAll('iframe').forEach(frame => frame.remove());
+  }
+
+  // Cmd/Ctrl+P opens the print-pdf layout, which then prints once pages are built.
+  document.addEventListener('keydown', event => {
+    if (printMode || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'p') return;
+    event.preventDefault();
+    location.href = `${location.pathname}?print-pdf&autoprint`;
+  });
+  if (printMode && new URLSearchParams(location.search).has('autoprint')) {
+    Reveal.on('pdf-ready', () => setTimeout(() => window.print(), 300));
+  }
+
+  document.fonts.ready.then(() => Reveal.initialize({
+    width: 1720,
+    height: 1075,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2,
+    controls: true,
+    progress: true,
+    slideNumber: 'c/t',
+    hash: true,
+    center: false,
+    pdfSeparateFragments: false,
+    pdfMaxPagesPerSlide: 1,
+    pdfPageHeightOffset: 0,
+    transition: 'fade',
+    transitionSpeed: 'slow',
+    backgroundTransition: 'none'
+  }));
+
+  const videoPlayers = new Map();
+
+  function syncPipelineShift() {
+    document.querySelectorAll('.pipeline-shift-slide').forEach(slide => {
+      const roleShift = slide.querySelector('.role-shift');
+      slide.classList.toggle('shifted', roleShift?.classList.contains('visible'));
+    });
+  }
+
+  function pauseHiddenVideos() {
+    videoPlayers.forEach(player => {
+      const iframe = player.getIframe();
+      const active = iframe.closest('section')?.classList.contains('present');
+      if (!active) player.pauseVideo();
+    });
+  }
+
+  function onYouTubeIframeAPIReady() {
+    ['agent4science-player'].forEach(id => {
+      if (!document.getElementById(id)) return;
+      new YT.Player(id, {
+        events: {
+          onReady(event) { videoPlayers.set(id, event.target); }
+        }
+      });
+    });
+  }
+
+  Reveal.on('slidechanged', pauseHiddenVideos);
+  Reveal.on('ready', syncPipelineShift);
+  Reveal.on('slidechanged', syncPipelineShift);
+  Reveal.on('fragmentshown', syncPipelineShift);
+  Reveal.on('fragmenthidden', syncPipelineShift);
+</script>
+<script>
+  if (!new URLSearchParams(location.search).has('print-pdf')) {
+    const youtubeAPI = document.createElement('script');
+    youtubeAPI.src = 'https://www.youtube.com/iframe_api';
+    document.body.appendChild(youtubeAPI);
+  }
+</script>
+</body>
+</html>

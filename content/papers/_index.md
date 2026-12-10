@@ -26,8 +26,8 @@ Recent Preprints
 * Qirun Dai, Xiao Liu, Jiawei Zhang, Dylan Zhang, Hao Peng, and _Chenhao Tan_. [Towards a Universal Causal Reasoner](https://arxiv.org/abs/2605.24873). NeurIPS 2026 (Spotlight).
 * Nathan Delisle and _Chenhao Tan_. [Massive Activations Confound Sparse Autoencoders](https://arxiv.org/abs/2611.13548v1). NeurIPS 2026.
 * Zekai Tong, Ruiyao Xu, Aryan Shrivastava, _Chenhao Tan_, and Ari Holtzman. [The Text Uncanny Valley: Non-Monotonic Performance Degradation in LLM Information Retrieval](https://arxiv.org/abs/2605.07186). NeurIPS 2026 (Evaluation and Datasets Track).
-* Xiao Liu, Junsol Kim, Shiyang Lai, Jacy Reese Anthis, Siyang Wu, _Chenhao Tan_, James Evans. Introspection Tools Help LLMs Understand and Control Themselves. NeurIPS 2026 (Position Papers Track).
-* Sanjana Ramprasad, Pranav Mani, _Chenhao Tan_, Byron C Wallace, Elisa Ferracane. Many Benign Errors are Better than A Few Severe Ones: Evaluating Hallucination Severity. NeurIPS 2026 (Evaluation and Datasets Track).
+* Xiao Liu, Junsol Kim, Shiyang Lai, Jacy Reese Anthis, Siyang Wu, _Chenhao Tan_, James Evans. [Introspection Tools Help LLMs Understand and Control Themselves](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7697859). NeurIPS 2026 (Position Papers Track).
+* Sanjana Ramprasad, Pranav Mani, _Chenhao Tan_, Byron C Wallace, Elisa Ferracane. [Many Benign Errors are Better than A Few Severe Ones: Evaluating Hallucination Severity](https://arxiv.org/abs/2612.11636v1). NeurIPS 2026 (Evaluation and Datasets Track).
 * Mingxuan Li, Qirun Dai, Heran Wang, and _Chenhao Tan_. [Emergent Misalignment Is Not Magical](https://arxiv.org/abs/2608.29118). EMNLP 2026.
 * Andrew Ren, Haokun Liu, and _Chenhao Tan_. [Robust Failure, Conservative Repair: Textual Knowledge Distillation from Cross-Model Failures](https://arxiv.org/abs/2609.25400). EMNLP 2026.
 * [Xiaoyan Bai][xiaoyan_bai], Alexander Baumgartner, Haojia Sun, Ari Holtzman, and _Chenhao Tan_. [The Story is Not the Science: Execution-Grounded Evaluation of Mechanistic Interpretability Research](https://elena-baixy.github.io/TheStoryisNottheScience.pdf). ICML 2026 AI4Science Workshop (Best Poster Award).
