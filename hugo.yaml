@@ -29,7 +29,7 @@ menu:
       url: "/contact/"
       weight: 5
     - name: Blog
-      url: "https://substack.com/@cichicago"
+      url: "https://chicagohumanailab.substack.com"
       weight: 6
     - name: Lab
       url: "https://chicagohai.github.io/"

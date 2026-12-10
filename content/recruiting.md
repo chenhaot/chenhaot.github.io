@@ -12,4 +12,4 @@ To elaborate on this, I would love to do more:
 * In-depth collaboration with students who can "speak" multiple languages, both in a particular domain and in computer science/AI.
 * Theoretical research that explores the collaboration dynamics between humans and AI as well as new incentives that can lead to desirable equilibria.
 
-Feel free to email me if you have questions. I am also planning to write a longer [blog](https://substack.com/@cichicago) later.
+Feel free to email me if you have questions. I am also planning to write a longer [blog](https://chicagohumanailab.substack.com) later.

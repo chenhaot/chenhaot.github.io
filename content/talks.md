@@ -6,6 +6,10 @@ title: Talks
 
 Starting from September 16, 2025, I am putting my talk slides in this Google drive [folder](https://drive.google.com/drive/folders/12Avm9BYAkftgFK8PgFhmeEzYfOuS4rDe?usp=drive_link). Feel free to take a look!
 
+#### 2026
+
+[Science in the Age of AI](/talks/science-in-the-age-of-ai/) (a newer version)
+
 #### 2025
 
 [Science in the Age of
