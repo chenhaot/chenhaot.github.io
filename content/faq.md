@@ -8,7 +8,7 @@ title: FAQ
 
 * If you are considering doing a postdoc with me, please email me with your CV, two names of references, and an optional one-page research statement. All the postdocs I have supervised so far have successfully landed tenure-track positions at R1 universities (check out [my group website](https://chicagohai.github.io/)), and I always have openings for talented postdocs.
 
-* If you are applying for PhD programs at the University of Chicago, please mention me specifically in your application. It is optional to drop me an email with your CV to let me know that you applied (put `GRADAPP-20XX' in the subject). I will reply if I think that there is a potentially good fit.    
+* If you are applying for PhD programs at the University of Chicago, please mention me specifically in your application. It is optional to drop me an email with your CV to let me know that you applied (put `GRADAPP-20XX' in the subject). I will reply if I think that there is a potentially good fit, but the best way to work with me is to engage with our open-source research projects.    
 
 * If you are considering a master degree, we have a [pre-doctoral master program](https://masters.cs.uchicago.edu/page/pre-doctoral-ms-computer-science) with an emphasis on research. I mostly take master students in that program. I highly recommend this program if you have limited access to research opportunities.  
 
@@ -16,7 +16,7 @@ title: FAQ
 
 **I want to work with you, and I'm currently a student at the University of Chicago. How do I do that?**
 
-Feel free to send me an email with your CV and transcripts! If you do not hear back from me within a week, please follow up with a reminder.
+Please first finish an application on [fossick.ai](https://fossick.ai). Then feel free to send me an email with your CV and transcripts! If you do not hear back from me within a week, please follow up with a reminder.
 
 Prerequisites include math/CS backgrounds (e.g., algorithms, probability, statistics, and linear algebra), programming skills (e.g., Python, Java, C/C++, and JavaScript), and interests in thinking about AI, humans, and/or their intersection.
 

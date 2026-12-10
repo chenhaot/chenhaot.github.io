@@ -195,19 +195,19 @@ Recent Preprints
 * Wenbin Tang, [Jie Tang][jie_tang], _Chenhao Tan_. [Expertise Matching via Constrained-based Optimization][wic10_paper]. In Proceedings of 2010 IEEE/WIC/ACM International Conferences (WIC'2010). [[A link to the details of the journal version][wic10_details]]
 
 [//]: <> (papers and files)
-[chi22_details]: papers/conditional-delegation/
-[acl22_details]: papers/learning-from-rationales/
-[naacl22a_details]: papers/diversity-limits-human-explanations/
-[naacl22b_details]: papers/ratioanle-annotation/
-[cscw22_details]: papers/bots-sense-of-virtual-community/
-[emnlp21_details]: papers/decision-focused-summarization/
-[acl21_details]: papers/positive-words-negative-reviews/
-[emnlp21ws_details]: papers/explanation-few-shot-nlp/
-[aies21_details]: papers/unifying-explanations/
-[cscw21_details]: papers/ood-interactive-explanation-human-ai-decision-making/
-[icwsm21_details]: papers/covid-communities-diverging-trajectories/
-[emnlp20b_details]: papers/value-of-information/
-[emnlp20a_details]: papers/evaluate-human-rationales/
+[chi22_details]: https://arxiv.org/abs/2204.11788
+[acl22_details]: https://arxiv.org/abs/2112.00071
+[naacl22a_details]: https://arxiv.org/abs/2106.11988
+[naacl22b_details]: https://aclanthology.org/2022.naacl-main.38/
+[cscw22_details]: https://dl.acm.org/doi/10.1145/3555563
+[emnlp21_details]: https://arxiv.org/abs/2109.06896
+[acl21_details]: https://arxiv.org/abs/2106.12056
+[emnlp21ws_details]: https://arxiv.org/abs/2110.06223
+[aies21_details]: https://arxiv.org/abs/2011.04917
+[cscw21_details]: https://arxiv.org/abs/2101.05303
+[icwsm21_details]: https://arxiv.org/abs/2006.04816
+[emnlp20b_details]: https://arxiv.org/abs/2010.03574
+[emnlp20a_details]: https://arxiv.org/abs/2010.04736
 [thesis_file]: /pubs/tan-thesis.pdf
 [chi20ws_details]: /papers/human-centered-explanations-workshop/
 [chi20_details]: /papers/human-centered-tutorials/

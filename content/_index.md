@@ -28,7 +28,7 @@ My research aims to develop the best AI for humans. I am mainly interested in th
 
 Driven by exciting progress in AI, I find myself updating this description at much higher pace than in
 the past. If you are interested in seeing how my research description has evolved, you can check this
-[page](/bio).
+[page](/bio). You can find my CV [here](/cv-chenhao.pdf).
 
 
 <u>News</u>:
@@ -82,7 +82,7 @@ Slides: [Science in the Age of AI](/talks/science-in-the-age-of-ai/).
 
 <u>Openings</u>:
 
-For all students who are interested in working with me, please check out this [page](https://fossick.ai).
+For all students who are interested in working with me, please check out this [page](https://fossick.ai). The best way to work with me is to engage with open source projects from my research group. See the [FAQ](/faq) for how to reach out when you apply.
 
 For official positions, as of fall 2025, you can apply to work with me through      
 
@@ -90,7 +90,7 @@ For official positions, as of fall 2025, you can apply to work with me through
 * the UChicago [Data Science PhD program](https://codas.uchicago.edu/how-to-apply/), 
 * the [Data Science Institute Postdoctoral program](https://datascience.uchicago.edu/research/postdoctoral-programs/dsi-scholars/#description) (**If you applied to the DSI postdoc program and mentioned me as an advisor, please send me an email because I can potentially support you with my own funding**).
 
-**I also have a postdoc opening on novel intelligence that can start any time.** Please email
+**I also have a postdoc opening on living science for understanding the return of R&D.** Please email
 [me](/contact) your CV and names of references. 
 
 <u>Demos & Packages</u>
