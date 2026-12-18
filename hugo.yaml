@@ -25,15 +25,18 @@ menu:
     - name: Courses
       url: "/courses/"
       weight: 4
+    - name: Notes
+      url: "/notes/"
+      weight: 5
     - name: Contact
       url: "/contact/"
-      weight: 5
+      weight: 6
     - name: Blog
       url: "https://chicagohumanailab.substack.com"
-      weight: 6
+      weight: 7
     - name: Lab
       url: "https://chicagohai.github.io/"
-      weight: 7
+      weight: 8
     
 
 params:
