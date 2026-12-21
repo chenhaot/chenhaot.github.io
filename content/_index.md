@@ -33,6 +33,7 @@ the past. If you are interested in seeing how my research description has evolve
 
 <u>News</u>:
 
+* Our team **Hyde Park, Chicago** placed eighth in the [2026 Virtual Cell Challenge](https://virtualcellchallenge.org/leaderboard).
 * My group and I are writing more blogs. Here are recent ones: [Why Do a PhD in the AI Era
 ](https://chicagohumanailab.substack.com/p/why-do-a-phd-in-the-ai-era), [Why does GPT-6 Astra fail more often under Safety framing?
 ](https://chicagohumanailab.substack.com/p/why-does-gpt-6-astra-fail-more-often), [Research Sabotage](https://chicagohumanailab.substack.com/p/research-sabotage) ([subscribe](https://chicagohumanailab.substack.com/subscribe) to us on Substack).
