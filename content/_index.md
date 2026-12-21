@@ -33,13 +33,13 @@ the past. If you are interested in seeing how my research description has evolve
 
 <u>News</u>:
 
-* Our team **Hyde Park, Chicago** placed eighth in the [2026 Virtual Cell Challenge](https://virtualcellchallenge.org/leaderboard).
 * My group and I are writing more blogs. Here are recent ones: [Why Do a PhD in the AI Era
 ](https://chicagohumanailab.substack.com/p/why-do-a-phd-in-the-ai-era), [Why does GPT-6 Astra fail more often under Safety framing?
 ](https://chicagohumanailab.substack.com/p/why-does-gpt-6-astra-fail-more-often), [Research Sabotage](https://chicagohumanailab.substack.com/p/research-sabotage) ([subscribe](https://chicagohumanailab.substack.com/subscribe) to us on Substack).
 * We organized an [Interpretability4Discovery](https://interpretability4discovery.github.io) workshop at NeurIPS.
 * I am starting a new [Notes](/notes/) page where I document cool insights.
 * We released the [SAI Incident Index](https://sai.science/safety-incident), the first living safety index based on emerging real-world incidents.
+* Our team placed eighth among 805 teams in the [2026 Virtual Cell Challenge](https://virtualcellchallenge.org/leaderboard). 🎉
 * Slides for my recent talk: [Science in the Age of AI](/talks/science-in-the-age-of-ai/) (a newer version than the video below).
 * We wrote a [report](https://sai.science/benchmark-safety-benchmark) to explore safety benchmarks used in model cards.
 * We launched [Living Science](https://livingscience.ai) to keep influential papers alive!
@@ -102,7 +102,7 @@ For official positions, as of fall 2025, you can apply to work with me through
 * [Hypogenic AI](https://hypogenic.ai)
 * [HR Simulator](https://hrsimulator.communicationgames.ai/)
 * [Hypothesis generation](https://github.com/ChicagoHAI/hypothesis-generation)
-* [Task delegability](https://delegability.github.io), should AI be used for X?
+* [Task delegability](https://delegability.github.io/) (no longer maintained)
 
 <!-- * [Reddit genealogy](https://redditvisualization.herokuapp.com/), visualizing the genealogy between Reddit communities. -->
 <!-- * [retweetedmore](/retweetedmore), predicting which tweet is going to be retweeted more. -->
